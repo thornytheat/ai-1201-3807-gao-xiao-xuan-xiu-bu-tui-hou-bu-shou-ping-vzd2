@@ -9,7 +9,7 @@ def handover_facts(finding, request):
     remaining_credits = request.facts['credits_left'] - catalog['credits']
     required = catalog.get('prerequisites', [])
     time_left = (deadline - request.at).total_seconds()/60
-    urgency = 'confirm-before-adviser-review' if time_left <= 20 else 'compare-open-electives'
+    urgency = 'confirm-before-adviser-review' if time_left < 20 else 'compare-open-electives'
     prerequisites = sorted(set(required).intersection(request.facts.get('earned', ())))
     return dict(finding.facts, eligible_prerequisites=prerequisites, forfeits_at=deadline.isoformat(),
                 remaining_credit_budget=remaining_credits, add_drop_instruction=urgency)

@@ -40,14 +40,18 @@ def test_handover_deadline_is_half_open(desk, issued, payload, principal):
     assert len(sheet['recent_handovers']) == 1
 
 
-def test_edition_proof_read_uses_opting_operator_timestamp(desk, issued, payload, principal):
+def test_edition_proof_read_keeps_receipt_after_one_choice_window_closes(desk, issued, payload, principal):
     value, chosen = issued
     moment = instant(value['as_of'])
     before = desk.receipt(value['receipt'], payload['faculty'], principal, clock=moment)
     assert before == value
     expiry = instant(value['decision_window']['earliest_recheck_at'])
-    with pytest.raises(InputProblem, match='unknown_or_invalidated_receipt'):
-        desk.receipt(value['receipt'], payload['faculty'], principal, clock=expiry)
+    # 临期课交接窗口过期只拒绝该候选的签收，回执本身仍然可查。
+    later = desk.receipt(value['receipt'], payload['faculty'], principal, clock=expiry)
+    assert later['receipt'] == value['receipt']
+    assert later['add_drop_slate'] == value['add_drop_slate']
+    with pytest.raises(InputProblem, match='handover_outside_current_proof_window'):
+        desk.handover(value['receipt'], payload['faculty'], {'choice': chosen['id']}, principal, clock=expiry)
     still_stored = desk.activity(payload['faculty'], principal)
     assert still_stored['counts'].get('offer-elective-slate') == 1
     assert value['decision_window']['valid_by_choice'][chosen['id']]

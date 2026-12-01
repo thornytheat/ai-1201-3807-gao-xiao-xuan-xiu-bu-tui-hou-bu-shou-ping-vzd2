@@ -37,7 +37,7 @@ def check_replay(con, request, principal, view, payload):
     if existing['request_hash'] != input_signature(payload):
         raise ShiftConflict('request_id_reused', head=view.cursor)
     recorded = json.loads(existing['result'])
-    if safety_changed(recorded, view) or potential_expiry(recorded, request.at):
+    if safety_changed(recorded, view):
         raise ShiftConflict('request_receipt_expired', head=view.cursor)
     return identity, recorded
 

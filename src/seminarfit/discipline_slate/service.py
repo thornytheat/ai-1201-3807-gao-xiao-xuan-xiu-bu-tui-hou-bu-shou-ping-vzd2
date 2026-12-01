@@ -49,26 +49,58 @@ def decision_envelope(selection, request, view, retrieval):
     return result
 
 
+# 首屏交接保留窗口：距截止半小时内的课单独保底，避免临期空位作废。
+IMMINENT_WINDOW_MINUTES = 30
+# 距截止不足二十分钟的入选课必须优先交接，且其交接窗口过期即拒绝签收。
+URGENT_HANDOVER_MINUTES = 20
+
+
 def rank(sections, request, metadata, runtime):
-    sorted_sections = sorted(sections, key=lambda x: (-x.candidate.strength, -x.facts['places'], x.candidate.identity))
-    imminent = [x for x in sorted_sections if x.operational <= 30]
-    chosen = min(imminent, key=lambda item: (item.operational, item.candidate.identity), default=None)
-    page = [chosen] if chosen else []
-    bands = {chosen.facts['meeting_band']} if chosen else set()
-    categories = Counter([category(chosen, 'discipline')]) if chosen else Counter()
+    # 相关性排序只负责常规课；临期课另走保底通道，互不挤占首屏名额。
+    by_relevance = sorted(sections, key=lambda x: (-x.candidate.strength, -x.facts['places'], x.candidate.identity))
+    imminent = [x for x in by_relevance if x.operational < IMMINENT_WINDOW_MINUTES]
+    anchor = min(imminent, key=lambda item: (item.operational, item.candidate.identity), default=None)
+
     cap = int(request.facts.get('discipline_cap', 2))
     cap = min(4, max(1, cap))
-    for section in sorted_sections:
+    page = []
+    bands = set()
+    categories = Counter()
+    reserved = set()
+
+    def admit(section):
         area = category(section, 'discipline')
         band = section.facts['meeting_band']
         if band in bands or categories[area] >= cap:
-            continue
+            return False
         bands.add(band)
         categories[area] += 1
         page.append(section)
+        return True
+
+    # 先锁定最早截止的临期课：它占首屏第一个交接位，但仍计入同领域上限。
+    if anchor is not None:
+        admit(anchor)
+        reserved.add(anchor.candidate.identity)
+
+    # 再按相关性补常规课，直到补满首屏；保底课与高相关常规课因此同时保留。
+    for section in by_relevance:
         if len(page) >= request.limit:
             break
-    return page, {'deadline_reserved': chosen.candidate.identity if chosen else None, 'discipline_counts': dict(categories)}
+        if section.candidate.identity in reserved:
+            continue
+        admit(section)
+
+    urgent_sections = sorted(
+        (section for section in page if section.operational < URGENT_HANDOVER_MINUTES),
+        key=lambda section: (section.operational, section.candidate.identity),
+    )
+    measures = {
+        'deadline_reserved': anchor.candidate.identity if anchor else None,
+        'urgent_handover': [section.candidate.identity for section in urgent_sections],
+        'discipline_counts': dict(categories),
+    }
+    return page, measures
 
 
 def review_offer(selection, request):

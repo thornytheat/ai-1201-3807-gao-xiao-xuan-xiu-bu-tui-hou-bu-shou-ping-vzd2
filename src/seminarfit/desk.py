@@ -67,7 +67,7 @@ class Desk:
             moment = clock or datetime.now(timezone.utc)
             view = self.editions.view(con, moment, scope)
             saved = journal.open_receipt(con, ticket, principal, view)
-            if saved is None or saved['faculty'] != scope or journal.potential_expiry(saved, moment):
+            if saved is None or saved['faculty'] != scope:
                 raise InputProblem('unknown_or_invalidated_receipt', 'receipt')
             return saved
 
