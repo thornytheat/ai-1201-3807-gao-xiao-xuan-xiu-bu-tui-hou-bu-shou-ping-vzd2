@@ -1,0 +1,206 @@
+{
+  "publication": "seminar-opening-sheet",
+  "expected_cursor": 0,
+  "changes": [
+    {
+      "id": "seminar-001",
+      "kind": "seminar",
+      "op": "put",
+      "body": {
+        "label": "Design critique studio",
+        "text": "Design critique workshop, accessibility and design documentation",
+        "scope": "applied-sciences",
+        "attributes": {
+          "add_deadline": "2030-06-05T14:20:00Z",
+          "credits": 3,
+          "prerequisites": [
+            "VIS-101"
+          ],
+          "meeting_band": "wed-p2",
+          "places": 4,
+          "discipline": "visual-research"
+        },
+        "terms": [
+          "design"
+        ]
+      }
+    },
+    {
+      "id": "seminar-004",
+      "kind": "seminar",
+      "op": "put",
+      "body": {
+        "label": "Design critique studio / exception",
+        "text": "Design critique workshop, accessibility and design documentation",
+        "scope": "applied-sciences",
+        "attributes": {
+          "add_deadline": "2030-06-05T14:20:00Z",
+          "credits": 3,
+          "prerequisites": [
+            "VIS-101"
+          ],
+          "meeting_band": "fri-p4",
+          "places": 4,
+          "discipline": "visual-research"
+        },
+        "terms": [
+          "design"
+        ]
+      }
+    },
+    {
+      "id": "seminar-010",
+      "kind": "seminar",
+      "op": "put",
+      "body": {
+        "label": "Design critique studio / affiliate only",
+        "text": "Design critique workshop, accessibility and design documentation",
+        "scope": "applied-sciences",
+        "attributes": {
+          "add_deadline": "2030-06-05T14:20:00Z",
+          "credits": 3,
+          "prerequisites": [
+            "VIS-101"
+          ],
+          "meeting_band": "wed-p2",
+          "places": 4,
+          "discipline": "visual-research"
+        },
+        "groups": [
+          "regional-supervisor"
+        ]
+      }
+    },
+    {
+      "id": "seminar-018",
+      "kind": "seminar",
+      "op": "put",
+      "body": {
+        "label": "Design critique studio / next schedule",
+        "text": "Design critique workshop, accessibility and design documentation",
+        "scope": "applied-sciences",
+        "attributes": {
+          "add_deadline": "2030-06-05T14:20:00Z",
+          "credits": 3,
+          "prerequisites": [
+            "VIS-101"
+          ],
+          "meeting_band": "wed-p2",
+          "places": 4,
+          "discipline": "visual-research"
+        },
+        "valid_from": "2030-06-07T09:00:00Z"
+      }
+    },
+    {
+      "id": "seminar-025",
+      "kind": "seminar",
+      "op": "put",
+      "body": {
+        "label": "Design critique studio / previous schedule",
+        "text": "Design critique workshop, accessibility and design documentation",
+        "scope": "applied-sciences",
+        "attributes": {
+          "add_deadline": "2030-06-05T14:20:00Z",
+          "credits": 3,
+          "prerequisites": [
+            "VIS-101"
+          ],
+          "meeting_band": "wed-p2",
+          "places": 4,
+          "discipline": "visual-research"
+        },
+        "valid_until": "2030-06-05T13:58:00Z"
+      }
+    },
+    {
+      "id": "seminar-031",
+      "kind": "seminar",
+      "op": "put",
+      "body": {
+        "label": "Design critique studio / neighboring region",
+        "text": "Design critique workshop, accessibility and design documentation",
+        "scope": "separate-branch",
+        "attributes": {
+          "add_deadline": "2030-06-05T14:20:00Z",
+          "credits": 3,
+          "prerequisites": [
+            "VIS-101"
+          ],
+          "meeting_band": "wed-p2",
+          "places": 4,
+          "discipline": "visual-research"
+        }
+      }
+    },
+    {
+      "id": "seminar-102",
+      "kind": "seminar",
+      "op": "put",
+      "body": {
+        "label": "Seminar service design",
+        "text": "Design critique workshop, accessibility and design documentation",
+        "scope": "applied-sciences",
+        "attributes": {
+          "add_deadline": "2030-06-05T15:45:00Z",
+          "credits": 3,
+          "prerequisites": [
+            "VIS-101"
+          ],
+          "meeting_band": "thu-p4",
+          "places": 4,
+          "discipline": "service-design"
+        },
+        "terms": [
+          "design"
+        ]
+      }
+    },
+    {
+      "id": "seminar-103",
+      "kind": "seminar",
+      "op": "put",
+      "body": {
+        "label": "Critique workshop extension",
+        "text": "Design critique workshop, accessibility and design documentation",
+        "scope": "applied-sciences",
+        "attributes": {
+          "add_deadline": "2030-06-05T15:45:00Z",
+          "credits": 3,
+          "prerequisites": [
+            "VIS-101"
+          ],
+          "meeting_band": "thu-p2",
+          "places": 4,
+          "discipline": "visual-research"
+        },
+        "terms": [
+          "design"
+        ]
+      }
+    },
+    {
+      "id": "seminar-104",
+      "kind": "seminar",
+      "op": "put",
+      "body": {
+        "label": "Extended service design clinic",
+        "text": "Design critique workshop, accessibility and design documentation",
+        "scope": "applied-sciences",
+        "attributes": {
+          "add_deadline": "2030-06-05T15:45:00Z",
+          "credits": 3,
+          "prerequisites": [
+            "VIS-101"
+          ],
+          "meeting_band": "fri-p8",
+          "places": 4,
+          "discipline": "service-design"
+        },
+        "terms": [
+          "design"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "text": "design",
+  "subject": "preview-operator",
+  "faculty": "applied-sciences",
+  "at": "2030-06-05T14:00:00Z",
+  "facts": {
+    "credits_left": 4,
+    "earned": [
+      "VIS-101"
+    ],
+    "busy_bands": [
+      "fri-p4"
+    ],
+    "disciplines": [
+      "visual-research",
+      "service-design"
+    ],
+    "discipline_cap": 1
+  },
+  "limit": 3,
+  "request_id": "desk-preview"
+}

@@ -1,0 +1,56 @@
+{
+  "publication": "seminar-stop-notice",
+  "expected_cursor": 1,
+  "changes": [
+    {
+      "id": "pause-seminar-001",
+      "kind": "block",
+      "op": "put",
+      "body": {
+        "scope": "applied-sciences",
+        "target": "seminar-001",
+        "valid_from": "2030-06-05T14:00:00Z"
+      }
+    },
+    {
+      "id": "pause-seminar-102",
+      "kind": "block",
+      "op": "put",
+      "body": {
+        "scope": "applied-sciences",
+        "target": "seminar-102",
+        "valid_from": "2030-06-05T14:00:00Z"
+      }
+    },
+    {
+      "id": "pause-seminar-103",
+      "kind": "block",
+      "op": "put",
+      "body": {
+        "scope": "applied-sciences",
+        "target": "seminar-103",
+        "valid_from": "2030-06-05T14:00:00Z"
+      }
+    },
+    {
+      "id": "pause-seminar-104",
+      "kind": "block",
+      "op": "put",
+      "body": {
+        "scope": "applied-sciences",
+        "target": "seminar-104",
+        "valid_from": "2030-06-05T14:00:00Z"
+      }
+    },
+    {
+      "id": "seminar-incomplete",
+      "kind": "seminar",
+      "op": "put",
+      "body": {
+        "scope": "applied-sciences",
+        "label": "",
+        "attributes": {}
+      }
+    }
+  ]
+}
